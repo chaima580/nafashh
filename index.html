@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAFAS | Collection Complète - Parfums Tunisiens de Luxe</title>
+    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Montserrat:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* 0. VARIABLES GLOBALES ET RESET */
+        :root {
+            --color-primary: #B8860B;      /* Or foncé/Jaune pour le luxe */
+            --color-secondary: #2C3E50;    /* Bleu Nuit/Noir pour le fond */
+            --color-text-light: #F8F8F8;   /* Blanc cassé */
+            --color-text-dark: #333333;    /* Gris foncé */
+            --color-accent: #E74C3C;       /* Rouge pour les alertes/promos */
+            --color-card-bg: #FFFFFF;      /* Fond de carte clair */
+
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            
+            --spacing-small: 10px;
+            --spacing-medium: 20px;
+            --spacing-large: 40px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            background-color: #f4f4f4; 
+            padding-top: 80px; /* Espace pour le header fixe */
+            scroll-behavior: smooth;
+        }
+        
+        main {
+            padding: 0 var(--spacing-medium);
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        section {
+            padding: var(--spacing-large) 0;
+            margin-bottom: var(--spacing-large);
+        }
+        
+        section h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--color-secondary);
+            margin-bottom: var(--spacing-medium);
+        }
+
+
+        /* 1. HEADER ET NAVIGATION (La Navbar Zina) */
+
+        header {
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+            padding: 10px var(--spacing-medium);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .logo-link {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+        .logo-nafas {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        .slogan-nafas {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--color-text-light);
+            padding: 10px 15px;
+            font-weight: 500;
+            transition: color 0.3s, background-color 0.3s;
+            border-radius: 5px;
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--color-primary);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-commande {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+        .btn-commande:hover {
+            background-color: #FFD700;
+        }
+
+
+        /* 2. SECTION PRODUITS ET FILTRES */
+        .product-filters {
+            text-align: center;
+            margin-bottom: var(--spacing-large);
+        }
+        .filter-btn {
+            background-color: #ddd;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .filter-btn.active {
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+        }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-medium);
+        }
+
+
+        /* 3. STYLES CARTES PRODUITS */
+        .product-card {
+            background-color: var(--color-card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: var(--spacing-medium);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .product-card img {
+            width: 100%;
+            max-width: 150px;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .product-card h3 {
+            font-family: var(--font-serif);
+            color: var(--color-primary);
+            margin-bottom: 5px;
+            font-size: 1.6rem;
+        }
+        .product-card .notes {
+            font-size: 0.95rem;
+            color: var(--color-text-dark);
+            height: 40px;
+            margin-bottom: 15px;
+        }
+        .product-card .prices {
+            margin: 15px 0;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        .product-card .prices span {
+            font-weight: 700;
+            color: var(--color-accent); 
+        }
+        .product-card .add-to-cart {
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+            /* ... autres styles de bouton ... */
+        }
+        .product-card .add-to-cart:hover {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+        }
+        
+        /* 4. SECTION COMMANDE / PANIER */
+        #commandes {
+            background-color: var(--color-card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            padding: var(--spacing-large);
+        }
+        #cart-details h3 {
+            color: var(--color-secondary);
+        }
+        #cart-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: var(--spacing-medium);
+        }
+        .remove-item {
+            color: var(--color-accent) !important;
+        }
+
+        /* 5. SECTION AVIS */
+        .avis-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-medium);
+            padding: var(--spacing-medium);
+        }
+        .avis-card {
+            background-color: var(--color-card-bg);
+            padding: var(--spacing-medium);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--color-primary);
+        }
+        .avis-card strong {
+            display: block;
+            margin-top: 10px;
+            color: var(--color-secondary);
+        }
+        .stars {
+            color: gold;
+            margin-bottom: 10px;
+        }
+        
+        /* 6. SECTION CONTACT */
+        #contact {
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+            border-radius: 10px;
+            padding: var(--spacing-large);
+            text-align: center;
+        }
+        #contact h2 {
+            color: var(--color-primary);
+        }
+        .contact-info p {
+            font-size: 1.1rem;
+            margin: 15px 0;
+        }
+        .contact-info a {
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact-info a:hover {
+            color: var(--color-primary);
+        }
+
+        /* 7. FOOTER */
+        footer {
+            /* ... (styles déjà définis) ... */
+        }
+        
+        /* ANIMATION PROMO */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.03); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin: 10px 0;
+            }
+            .nav-links li a {
+                padding: 5px 8px;
+            }
+            .btn-commande {
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="#produits" class="logo-link">
+                <span class="logo-nafas">NAFAS</span>
+                <span class="slogan-nafas">eau du parfume</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#produits" class="active">Produits</a></li>
+                <li><a href="#commandes">Panier / Commande</a></li>
+                <li><a href="#avis">Avis Clients</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#commandes" class="btn-commande">Commander Maintenant</a>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="produits" class="products-section">
+            <h2>Collection Complète Tabi3 Rouh</h2>
+
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">Tous les Parfums</button>
+                <button class="filter-btn" data-filter="homme">Hommes 🤵</button>
+                <button class="filter-btn" data-filter="femme">Femmes 💃</button>
+                <button class="filter-btn" data-filter="unisex">Unisexe 🚻</button>
+            </div>
+
+            <div class="product-list">
+
+                <div class="product-card" data-category="homme">
+                    <img src="assets/images/wajih.jpeg" alt="Parfum El Wajih">
+                    <h3>El Wajih</h3>
+                    <p class="notes">**Boisé Aromatique.** Notes: Bergamote, Poivre du Sichuan, Ambre Gris. Sillage puissant.</p>
+                    <div class="prices">
+                        <p>100ml: <span>45 DT</span></p>
+                        <p>50ml: <span>25 DT</span></p>
+                        <p>30ml: <span>17 DT</span></p>
+                    </div>
+                    <button class="add-to-cart" data-name="El Wajih" data-price-100="45" data-price-50="25" data-price-30="17">Ajouter au Panier</button>
+                </div>
+                
+                <div class="product-card" data-category="homme">
+                    <img src="assets/images/bleu.jpeg" alt="Parfum Nafas Azraq">
+                    <h3>Nafas Azraq</h3>
+                    <p class="notes">**Aquatique Frais.** Notes: Notes Marines, Pamplemousse, Patchouli.</p>
+                    <div class="prices">
+                        <p>100ml: <span>45 DT</span></p>
+                        <p>50ml: <span>25 DT</span></p>
+                        <p>30ml: <span>17 DT</span></p>
+                    </div>
+                    <button class="add-to-cart" data-name="Nafas Azraq" data-price-100="45" data-price-50="25" data-price-30="17">Ajouter au Panier</button>
+                </div>
+
+                <div class="product-card" data-category="homme">
+                    <img src="assets/images/Oud Al Sultan.jpeg" alt="Parfum Oud Al Sultan">
+                    <h3>Oud Al Sultan</h3>
+                    <p class="notes">**Oriental Cuiré.** Notes: Oud, Cuir, Cannelle. Richesse et chaleur.</p>
+                    <div class="prices">
+                        <p>100ml: <span>45 DT</span></p>
+                        <p>50ml: <span>25 DT</span></p>
+                        <p>30ml: <span>17 DT</span></p>
+                    </div>
+                    <button class="add-to-cart" data-name="Oud Al Sultan" data-price-100="45" data-price-50="25" data-price-30="17">Ajouter au Panier</button>
+                </div>
+
+                <div class="product-card" data-category="femme">
+                    <img src="assets/images/El Haya.jpeg" alt="Parfum El Haya">
+                    <h3>El Haya</h3>
+                    <p class="notes">**Floral Gourmand.** Notes: Iris, Fleur d'Oranger, Praliné. Le best-seller féminin.</p>
+                    <div class="prices">
+                        <p>100ml: <span>45 DT</span></p>
+                        <p>50ml: <span>25 DT</span></p>
+                        <p>30ml: <span>17 DT</span></p>
+                    </div>
+                    <button class="add-to-cart" data-name="El Haya" data-price-100="45" data-price-50="25" data-price-30="17">Ajouter au Panier</button>
+                </div>
+
+                <div class="product-card" data-category="femme">
+                    <img src="assets/images/Ward Tounsi.jpeg" alt="Parfum Ward Tounsi">
+                    <h3>Ward Tounsi</h3>
+                    <p class="notes">**Floral Musqué.** Notes: Rose de Mai, Musc Blanc, Cèdre. Délicat et élégant.</p>
+                    <div class="prices">
+                        <p>100ml: <span>45 DT</span></p>
+                        <p>50ml: <span>25 DT</span></p>
+                        <p>30ml: <span>17 DT</span></p>
+                    </div>
+                    <button class="add-to-cart" data-name="Ward Tounsi" data-price-100="45" data-price-50="25" data-price-30="17">Ajouter au Panier</button>
+                </div>
+
+                <div class="product-card" data-category="unisex">
+                    <img src="assets/images/Rih El Blad.jpeg" alt="Parfum Rih El Blad">
+                    <h3>Rih El Blad</h3>
+                    <p class="notes">**Ambre Épicé.** Notes: Ambre, Benjoin, Poivre Rose. Le parfum iconique oriental de Nafas.</p>
+                    <div class="prices">
+                        <p>100ml: <span>45 DT</span></p>
+                        <p>50ml: <span>25 DT</span></p>
+                        <p>30ml: <span>17 DT</span></p>
+                    </div>
+                    <button class="add-to-cart" data-name="Rih El Blad" data-price-100="45" data-price-50="25" data-price-30="17">Ajouter au Panier</button>
+                </div>
+
+
+            </div>
+            
+            <div class="special-offer">
+                <p class="title-offer">🔥 **PROMO EXCLUSIVE NAFAS** 🔥</p>
+                <p class="promo-text">
+                    **Profitez des Nouveaux Prix Mini sur toute la collection !**
+                </p>
+                <div class="promo-prices">
+                    <p>
+                        <span class="size">30ml</span>: <del>20 DT</del> <span class="new-price">17 DT</span>
+                    </p>
+                    <p>
+                        <span class="size">50ml</span>: <del>30 DT</del> <span class="new-price">25 DT</span>
+                    </p>
+                    <p>
+                        <span class="size">100ml</span>: <del>50 DT</del> <span class="new-price">45 DT</span>
+                    </p>
+                </div>
+                <a href="#commandes" class="btn-commande-offre">Commander et Économiser</a>
+            </div>
+
+        </section>
+        
+        <section id="commandes">
+            <h2>🛒 Votre Panier et Finalisation de Commande</h2>
+            
+            <div id="cart-details">
+                <ul id="cart-list">
+                    <li style="color:var(--color-secondary); font-weight:700;">Panier vide. Ajoutez des produits pour commander !</li>
+                </ul>
+                <p style="margin-top: 15px;">Sous-Total: <span id="sub-total">0.00</span> DT</p>
+                <p style="color: var(--color-accent); font-weight: 700;">Réduction (2+1): -<span id="discount">0.00</span> DT</p>
+                <h3 style="margin-top: 15px; font-size: 1.8rem;">TOTAL FINAL: <span id="final-total">0.00</span> DT</h3>
+            </div>
+            
+            <form id="order-form" style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+                <h3>Informations de Livraison</h3>
+                <div style="margin-bottom: 15px;">
+                    <label for="nom" style="display: block; margin-bottom: 5px;">Nom Complet:</label>
+                    <input type="text" id="nom" name="nom" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label for="telephone" style="display: block; margin-bottom: 5px;">Numéro de Téléphone:</label>
+                    <input type="tel" id="telephone" name="telephone" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+                <button type="submit" class="btn-commande-offre" style="width: 100%; padding: 15px; margin-top: 10px;">CONFIRMER LA COMMANDE</button>
+            </form>
+        </section>
+
+        <section id="avis">
+            <h2>⭐ Nos Clients Nous Adorent</h2>
+            <div class="avis-list">
+                <div class="avis-card">
+                    <p class="stars">★★★★★</p>
+                    <p>"J'ai commandé El Haya, la qualité est incroyable et la tenue dure toute la journée. Livraison rapide à Sousse !"</p>
+                    <strong>- Fatima Z. (Tunis)</strong>
+                </div>
+                <div class="avis-card">
+                    <p class="stars">★★★★★</p>
+                    <p>"Oud Al Sultan est un must pour l'hiver, très riche et puissant. Le rapport qualité-prix est imbattable."</p>
+                    <strong>- Mourad B. (Mahdia)</strong>
+                </div>
+                <div class="avis-card">
+                    <p class="stars">★★★★★</p>
+                    <p>"J'ai profité de la promo 2+1, j'ai eu Rih El Blad gratuit. Service client au top pour la confirmation de commande."</p>
+                    <strong>- Amira K. (Sfax)</strong>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>📍 Contactez-Nous</h2>
+            <div class="contact-info">
+                <p>
+                    <i class="fas fa-map-marker-alt" style="color: var(--color-primary);"></i> 
+                    Zone de couverture : Mahdia, Charben et toute la Tunisie par livraison.
+                </p>
+                <p>
+                    <i class="fas fa-phone-alt" style="color: var(--color-primary);"></i> 
+                    Téléphone : <a href="tel:+21655123456">+216 55 123 456</a> (Service Commande)
+                </p>
+                <p>
+                    <i class="fab fa-facebook" style="color: var(--color-primary);"></i> 
+                    Facebook : <a href="#" target="_blank">Nafas.Parfums.Officiel</a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2025 Nafas Eau du Parfum | Parfums Locaux Tunisiens | Mahdia</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Éléments du DOM (pour toutes les sections)
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const cartList = document.getElementById('cart-list');
+            const subTotalSpan = document.getElementById('sub-total');
+            const discountSpan = document.getElementById('discount');
+            const finalTotalSpan = document.getElementById('final-total');
+            const orderForm = document.getElementById('order-form');
+
+            // --- Fonctions de Stockage ---
+            function loadCartFromStorage() {
+                const storedCart = localStorage.getItem('nafasCart');
+                return storedCart ? JSON.parse(storedCart) : [];
+            }
+            function saveCartToStorage(items) {
+                localStorage.setItem('nafasCart', JSON.stringify(items));
+            }
+
+            let cartItems = loadCartFromStorage();
+
+
+            // --- 1. Logique du Panier et Affichage (MAJ) ---
+            function updateCartDisplay(items) {
+                if (!cartList || !subTotalSpan) return; 
+
+                cartList.innerHTML = '';
+                if (items.length === 0) {
+                    cartList.innerHTML = '<li style="color:var(--color-secondary); font-weight:700;">Panier vide. Ajoutez des produits pour commander !</li>';
+                    subTotalSpan.textContent = '0.00';
+                    discountSpan.textContent = '0.00';
+                    finalTotalSpan.textContent = '0.00';
+                    return;
+                }
+
+                let subTotal = 0;
+                items.forEach((item, index) => {
+                    subTotal += item.price;
+                    const listItem = document.createElement('li');
+                    
+                    listItem.innerHTML = `
+                        ${item.name} (${item.volume}) - 
+                        <span style="font-weight:700;">${item.price.toFixed(2)} DT</span>
+                        <button type="button" class="remove-item" data-index="${index}" style="
+                            background: none; border: none; color: #ff5555; margin-left: 10px; cursor: pointer;">
+                            <i class="fas fa-times-circle"></i>
+                        </button>
+                    `;
+                    cartList.appendChild(listItem);
+                });
+
+                // Offre "Achète 2, le 3ème est gratuit"
+                let discount = 0;
+                const sortedPrices = items.map(item => item.price).sort((a, b) => b - a);
+                for (let i = 2; i < sortedPrices.length; i += 3) {
+                    discount += sortedPrices[i];
+                }
+
+                const finalTotal = subTotal - discount;
+
+                subTotalSpan.textContent = subTotal.toFixed(2);
+                discountSpan.textContent = discount.toFixed(2);
+                finalTotalSpan.textContent = finalTotal.toFixed(2);
+                
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const indexToRemove = parseInt(this.getAttribute('data-index'));
+                        removeCartItem(indexToRemove);
+                    });
+                });
+            }
+
+            function removeCartItem(index) {
+                let currentItems = loadCartFromStorage();
+                currentItems.splice(index, 1);
+                saveCartToStorage(currentItems);
+                updateCartDisplay(currentItems);
+                alert("Article supprimé du panier.");
+            }
+            
+            
+            // --- 2. GESTION DES PRODUITS (Filtres et Ajouter au Panier) ---
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const name = button.getAttribute('data-name');
+                    const price100 = parseFloat(button.getAttribute('data-price-100')); 
+                    const price50 = parseFloat(button.getAttribute('data-price-50'));
+                    const price30 = parseFloat(button.getAttribute('data-price-30'));
+                    
+                    let sizeChoice = prompt(`Choisir la taille pour ${name}:\n1. 100ml (${price100} DT)\n2. 50ml (${price50} DT)\n3. 30ml (${price30} DT)`, '1');
+                    
+                    let price, volume;
+                    
+                    if (sizeChoice === '1') {
+                        price = price100; volume = '100ml';
+                    } else if (sizeChoice === '2') {
+                        price = price50; volume = '50ml';
+                    } else if (sizeChoice === '3') {
+                        price = price30; volume = '30ml';
+                    } else {
+                        alert("Choix invalide. Opération annulée.");
+                        return;
+                    }
+                    
+                    const newItem = { name: name, volume: volume, price: price };
+                    
+                    let currentItems = loadCartFromStorage();
+                    currentItems.push(newItem);
+                    saveCartToStorage(currentItems);
+                    
+                    alert(`${name} (${volume}) ajouté au panier !`);
+                    updateCartDisplay(currentItems); // Mettre à jour le panier après l'ajout
+                });
+            });
+
+            // Filtre de Produits
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const filter = button.getAttribute('data-filter');
+                    
+                    document.querySelectorAll('.product-card').forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // --- 3. GESTION DE LA COMMANDE ---
+            if (orderForm) {
+                updateCartDisplay(cartItems); // Initialiser l'affichage
+                
+                orderForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    let finalCart = loadCartFromStorage();
+                    
+                    if (finalCart.length === 0) {
+                        alert("Votre panier est vide. Veuillez ajouter des produits pour commander.");
+                        return;
+                    }
+
+                    const nom = document.getElementById('nom').value;
+                    const telephone = document.getElementById('telephone').value;
+                    const finalTotal = finalTotalSpan.textContent;
+                    
+                    const orderDetails = finalCart.map(item => `${item.name} (${item.volume}) à ${item.price.toFixed(2)} DT`).join('\n');
+
+                    alert(`✅ COMMANDE CONFIRMÉE !\n\n
+                    Client: ${nom}\nTél: ${telephone}\n
+                    Détails de la commande:\n${orderDetails}\n
+                    Réduction (2+1): -${discountSpan.textContent} DT\n
+                    TOTAL FINAL: ${finalTotal} DT\n\n
+                    Nous allons vous contacter pour la livraison. Merci !`);
+
+                    // Vider le panier
+                    saveCartToStorage([]); 
+                    updateCartDisplay([]); 
+                    orderForm.reset();
+                });
+            }
+
+
+            // --- 4. Navigation Smooth Scroll ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    try {
+                        document.querySelector(this.getAttribute('href')).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    } catch (error) {}
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>
